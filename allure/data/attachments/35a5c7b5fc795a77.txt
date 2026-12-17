@@ -1,0 +1,50 @@
+[DateHelper] Resolved in-period date: 2026-12-17T00:00:00Z (day=17, ecYear=2019)
+06:53:39 [PERFORMANCE] API - Auth API Verification: 19791.82ms
+[AUTH] Session token and local storage injected successfully.
+06:53:40 [INFO] Resolved company from user profile: "befa tutorial"
+06:53:42 [PERFORMANCE] API - Auth API Verification: 22486.87ms
+[AUTH] Session token and local storage injected successfully.
+06:53:42 [PERFORMANCE] API - Auth API Verification: 22695.49ms
+[AUTH] Session token and local storage injected successfully.
+[STEP 1] Creating item to deactivate: DEACT-GUARD-1797490422346...
+[OK] Item created: DEACT-GUARD-1797490422346 (ID: 06fe6f9f-8c98-4c6e-a450-4d48035e8d39)
+[STEP 2] Deactivating item via API...
+[OK] Item deactivated.
+[ATTACK] Attempting stock adjustment on deactivated item...
+[ADJ] quantity | qty=10 @ $1 | current=0 loc=0
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║      DEACTIVATED ITEM GUARDRAIL — TEST SUMMARY            ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║  Item         : DEACT-GUARD-1797490422346              ║
+  ║  Item ID      : 06fe6f9f-8c98-4c6e-a450-4d48035e8d39   ║
+  ║  Status set   : inactive                                   ║
+  ║  Attack       : POST /inventory-adjustments qty=10         ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║  System response : BLOCKED ✓                             ║
+  ║  Adjustment was correctly rejected by the API.           ║
+  ║  No inventory record was written to the ledger.          ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║  Risk    : None — item lifecycle enforced correctly        ║
+  ║                                                           ║
+  ╚══════════════════════════════════════════════════════════╝
+
+
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │ Deactivated Item Adjustment Guardrail                                   │
+  ├───────────────────────────────────────────────────────────────────────────┤
+  │ Item Code                        │ DEACT-GUARD-1797490422346            │
+  │ Item ID                          │ 06fe6f9f-8c98-4c6e-a450-4d48035e8d3… │
+  │ Item Status                      │ inactive (set in Step 2)             │
+  │ Attack: Adj Qty                  │ 10 units (write-up)                  │
+  │ Adjustment Ref                   │ N/A                                  │
+  │ Adjustment ID                    │ N/A                                  │
+  │ Block Reason                     │ {
+	"code": 422,
+	"details": {
+		"in… │
+  ├───────────────────────────────────────────────────────────────────────────┤
+  │ Result                           │ ✓ PASS — Inactive item correctly re… │
+  └───────────────────────────────────────────────────────────────────────────┘
+
+[PASS] Deactivated item correctly blocked.

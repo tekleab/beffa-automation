@@ -1,0 +1,84 @@
+### 🚨 API Request Failure Report
+- **Endpoint**: `http://157.180.20.112:8001/api/inventory-adjustments?year=2019&period=yearly&calendar=ec`
+- **Method**: `POST`
+- **Status Code**: `422`
+- **Latency**: `145.94ms`
+
+#### 📋 Request Details
+**Headers**:
+```json
+{
+  "x-company": "befa tutorial",
+  "Authorization": "Bearer eyJhbGciOiJIUzI... (truncated)",
+  "Content-Type": "application/json"
+}
+```
+
+**Body**:
+```json
+{
+  "adjusted_by": "quantity",
+  "adjusted_cost": 0,
+  "adjusted_quantity": 10,
+  "adjustment_account_id": "c956ef63-ef6a-4590-9b4f-fa73875db69f",
+  "inventory_item_id": "06fe6f9f-8c98-4c6e-a450-4d48035e8d39",
+  "is_write_down": "false",
+  "location_id": "66564845-bfa1-434b-85a9-9f10d5f0e628",
+  "warehouse_id": "82fba076-4a71-422f-8315-c58f49f47171",
+  "date": "2026-12-17T00:00:00Z",
+  "reason": "Automated E2E Adjustment",
+  "note": "",
+  "unit_cost": 1,
+  "unit_price": 1,
+  "total_cost": 10,
+  "current_quantity": 0,
+  "location_quantity": 0,
+  "skip_draft": false,
+  "status": "draft"
+}
+```
+
+
+#### 💥 Response Details
+**Response Body**:
+```json
+{
+	"code": 422,
+	"details": {
+		"inventory_item_id": [
+			"Stock adjustments cannot be made on a deactivated item. Please reactivate the item first."
+		]
+	},
+	"message": "Validation error when creating inventory adjustment"
+}
+
+```
+
+#### 💻 Replay with curl
+```bash
+curl -i -X POST \
+  -H "x-company: befa tutorial" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI... (truncated)" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "adjusted_by": "quantity",
+  "adjusted_cost": 0,
+  "adjusted_quantity": 10,
+  "adjustment_account_id": "c956ef63-ef6a-4590-9b4f-fa73875db69f",
+  "inventory_item_id": "06fe6f9f-8c98-4c6e-a450-4d48035e8d39",
+  "is_write_down": "false",
+  "location_id": "66564845-bfa1-434b-85a9-9f10d5f0e628",
+  "warehouse_id": "82fba076-4a71-422f-8315-c58f49f47171",
+  "date": "2026-12-17T00:00:00Z",
+  "reason": "Automated E2E Adjustment",
+  "note": "",
+  "unit_cost": 1,
+  "unit_price": 1,
+  "total_cost": 10,
+  "current_quantity": 0,
+  "location_quantity": 0,
+  "skip_draft": false,
+  "status": "draft"
+}' \
+  "http://157.180.20.112:8001/api/inventory-adjustments?year=2019&period=yearly&calendar=ec"
+```
